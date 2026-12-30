@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 — 信号丢失 · RF的赛博栖息地</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    --paper:#080f1e;--text:#ecf7ff;--summary:#b1c7e3;--cyan:#5deaff;--wire:#23619a;
+    --grid:#3d93e516;--light:#113868;--digit:#4dcfff;
+    margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;
+    font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);
+    background:radial-gradient(ellipse at 50% 42%,var(--light),transparent 65%),var(--paper);
+    isolation:isolate;
+  }
+  body.day{
+    --paper:#f5faff;--text:#10254a;--summary:#435d7b;--cyan:#1166c9;--wire:#5b9ad8;
+    --grid:#3378c01c;--light:#cde9ff;--digit:#1b6ee6;
+  }
+  body:before{
+    position:fixed;content:"";inset:0;z-index:-1;
+    background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);
+    background-size:48px 48px;mask-image:linear-gradient(transparent,black 35%,black 60%,transparent);
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+  header{margin:auto;width:min(88%,1190px);display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+  .name{display:flex;gap:7px;align-items:center;font-size:clamp(15px,2vw,20px);font-weight:700}
+  .name b{font:italic 1000 1.5em Arial,sans-serif;letter-spacing:-.05em;color:var(--cyan)}
+  .status{display:flex;align-items:center;gap:10px;font:600 12px Consolas,monospace;letter-spacing:2px;color:var(--summary)}
+  .status svg{height:22px;width:22px;color:var(--cyan)}
+  main{align-self:center;text-align:center;padding:30px 5% clamp(60px,12vh,150px)}
+  .code{display:block;overflow:visible;margin:auto;width:min(100%,620px)}
+  .beacon{position:relative;width:min(100%,620px);margin:auto}
+  .pulse{position:absolute;inset:26% 41.3%;padding:0;cursor:pointer;background:none;border:none;border-radius:50%}
+  .pulse:focus-visible{outline:2px solid var(--cyan)}
+  .echo{transform-origin:370px 133px;opacity:0;fill:none;stroke:var(--cyan);stroke-linecap:round}
+  .digits{fill:var(--digit);filter:drop-shadow(0 5px 18px #0089ff33)}
+  .ring{fill:none;stroke:var(--cyan)}
+  .sweep{transform-origin:370px 133px;animation:scan 12s linear infinite}
+  .track{animation:scan 48s linear infinite reverse;transform-origin:370px 133px}
+  @keyframes scan{to{transform:rotate(360deg)}}
+  h1{font-size:clamp(30px,4.3vw,48px);line-height:1.3;letter-spacing:.11em;margin:30px 0 12px;text-indent:.11em}
+  h1 span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  p{font-size:clamp(15px,1.6vw,19px);color:var(--summary);margin:0 auto 32px;text-wrap:balance}
+  .home{display:inline-flex;background:linear-gradient(110deg,#5bceff,#46e2ed);color:#03162a;align-items:center;gap:16px;
+    padding:13px 28px;font-weight:700;letter-spacing:1px;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+  .day .home{color:white;background:#145ede}
+  .home:hover,.home:focus-visible{filter:brightness(1.16)}
+  .home svg{width:22px;height:22px}
+  @media(max-width:480px){.status span{display:none}}
+  @media(prefers-reduced-motion:reduce){.track,.sweep{animation:none}}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('rf-theme')==='light')document.body.classList.add('day')}catch{}</script>
+<header>
+  <a class="name" href="/"><b>RF</b>的赛博栖息地</a>
+  <div class="status" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 20v-2m5 2v-7m5 7V8m5 12V3M3 3l18 18" /></svg><span>SIGNAL LOST</span></div>
+</header>
+<main>
+  <div class="beacon">
+  <svg class="code" viewBox="0 0 740 266" aria-hidden="true">
+    <defs>
+      <linearGradient id="ice" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="var(--cyan)"/><stop offset="1" stop-color="#2878ff"/>
+      </linearGradient>
+      <path id="four" d="M113 29H171L71 156H127V118L180 52V156H211V201H180V239H127V201H9V163Z"/>
+    </defs>
+    <g class="digits">
+      <use href="#four" fill="url(#ice)"/><use href="#four" x="520" fill="url(#ice)"/>
+    </g>
+    <g fill="none" stroke="var(--wire)">
+      <path d="M0 127H75L95 107H250M481 174H552L573 153H740" stroke-dasharray="3 5"/>
+      <circle cx="370" cy="133" r="131"/><circle cx="370" cy="133" r="101"/>
+      <circle cx="370" cy="133" r="74" stroke-dasharray="2 6"/>
+      <path d="M215 133H525M370 -8V274M282 45L458 221M282 221L458 45" opacity=".55"/>
+    </g>
+    <g class="ring">
+      <circle class="track" cx="370" cy="133" r="122" stroke-width="11" stroke-dasharray="1.5 6.17" opacity=".74"/>
+      <circle class="sweep" cx="370" cy="133" r="103" stroke-width="8" stroke-dasharray="67 7 9 21 4 217" />
+      <path d="M226 133h25m238 0h25M370 -6v26m0 226v26" stroke-width="3"/>
+    </g>
+    <circle cx="370" cy="133" r="65" fill="var(--light)"/>
+    <g fill="var(--cyan)" transform="translate(370 133) rotate(-14) scale(2.65) translate(-20 -20)">
+      <ellipse cx="6" cy="17" rx="4" ry="6" transform="rotate(-27 6 17)"/>
+      <ellipse cx="14" cy="9" rx="4.4" ry="6.4" transform="rotate(-10 14 9)"/>
+      <ellipse cx="25" cy="9" rx="4.4" ry="6.4" transform="rotate(12 25 9)"/>
+      <ellipse cx="34" cy="17" rx="4" ry="6" transform="rotate(27 34 17)"/>
+      <path d="M20 17C14 17 6 26 7 32S15 36 20 35 32 40 33 32 26 17 20 17"/>
+    </g>
+    <circle class="echo" cx="370" cy="133" r="56" stroke-dasharray="1 19" stroke-width="4"/>
+    <circle class="echo" cx="370" cy="133" r="49" stroke-dasharray="2 31" stroke-width="3"/>
+  </svg>
+  <button class="pulse" type="button" aria-label="点亮狼爪"></button>
+  </div>
+  <h1><span>404 — </span>信号丢失</h1>
+  <p>你似乎闯入了这只狼尚未探索的区域。</p>
+  <a class="home" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H4m7-7-7 7 7 7"/></svg>返回栖息地</a>
+</main>
+<script>
+  if (location.protocol==='file:') {
+    document.querySelectorAll('a[href="/"]').forEach(link=>link.href='./index.html#home');
+  }
+  document.querySelector('.pulse').onclick=()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    document.querySelectorAll('.echo').forEach((ring,i)=>{
+      ring.getAnimations().forEach(a=>a.cancel());
+      ring.animate([
+        {transform:'scale(.85)',opacity:1},
+        {transform:'scale(2.65) rotate(18deg)',opacity:0}
+      ],{duration:620+i*120,easing:'ease-out'});
+    });
+  };
+</script>
+</body>
+</html>

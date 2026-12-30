@@ -29,7 +29,10 @@ let b=inside.querySelectorAll('button');b[0].onclick=()=>picture(i-1);b[1].oncli
 document.addEventListener('keydown',e=>{if(modal.open&&modal.classList.contains('light')&&['ArrowRight','ArrowLeft'].includes(e.key))inside.querySelectorAll('button')[Number(e.key==='ArrowRight')].click()})
 function render(){
 let page=location.hash.slice(1)||'home';
-if(!['home','about','gallery','study','journal'].includes(page))page='home';
+if(!['home','about','gallery','study','journal'].includes(page)){
+  location.replace('./404.html');
+  return;
+}
 const home=page==='home';
 $('#hero').hidden=!home;
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page));
