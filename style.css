@@ -186,38 +186,13 @@ body.dark{
 
 }
 
-/* 页面滚动和狼爪反馈 */
+/* 页面滚动 */
 #scroll-progress{
   position:fixed;inset:0 0 auto;height:3px;z-index:50;pointer-events:none;
   transform:scaleX(0);transform-origin:left;
   background:linear-gradient(90deg,#1767ff 0%,#23baff 70%,var(--accent));
   box-shadow:0 0 9px #009aff88;
 }
-.paw-burst{
-  position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60;
-}
-.paw-burst i,.paw-burst::before{
-  position:absolute;top:var(--origin-y);left:var(--origin-x);border-radius:50%;
-}
-.paw-burst::before{
-  content:"";width:30px;height:30px;margin:-15px;
-  border:1px solid #41dfff;box-shadow:0 0 8px #18b3ff66;
-  animation:paw-ring .42s ease-out both;
-}
-.paw-burst i{
-  width:5px;height:5px;margin:-2.5px;
-  color:#27aeff;background:currentColor;box-shadow:0 0 7px currentColor;
-  animation:paw-spark var(--lifetime) cubic-bezier(.16,.64,.33,1) both;
-}
-.paw-burst i:nth-child(3n){color:#286aff;width:4px;height:4px;border-radius:1px}
-.paw-burst i:nth-child(3n+1){color:#64eeff;width:3px;height:3px}
-@keyframes paw-ring{from{opacity:.85;transform:scale(.5)}to{opacity:0;transform:scale(2.6)}}
-@keyframes paw-spark{
-  from{transform:translate(0,0) scale(.7)}
-  30%{opacity:1}
-  to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}
-}
-
 /* 光束沿首页已有的斜线移动，始终位于角色和文字背后。 */
 .light-trails{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#1376eb}
 .dark .light-trails{color:#57d9ff}
@@ -246,7 +221,7 @@ body.dark{
   .light-trails i:first-child{left:38%}
 }
 @media(prefers-reduced-motion:reduce){
-  .light-trails,.circuit-light,.paw-burst{display:none}
+  .light-trails,.circuit-light{display:none}
   .primary svg:last-child,.tile img{transition:none}
   .tile:hover img,.tile:focus-visible img,.primary:hover svg:last-child{transform:none}
 }

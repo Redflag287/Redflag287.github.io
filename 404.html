@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404 — 信号丢失 · RF的赛博栖息地</title>
+<script>
+  // GitHub Pages 的错误地址可能在多级子目录，本地预览则使用同目录文件。
+  const siteRoot = location.protocol === 'file:' ? './' : '/';
+  const particles = document.createElement('link');
+  particles.rel = 'stylesheet';
+  particles.href = siteRoot + 'particles.css';
+  const clicks = document.createElement('script');
+  clicks.src = siteRoot + 'particles.js';
+  document.head.append(particles, clicks);
+</script>
 <style>
   *{box-sizing:border-box}
   body{
